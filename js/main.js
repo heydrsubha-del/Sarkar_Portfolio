@@ -32,26 +32,6 @@
     }
   }
 
-  function renderCertificates() {
-    var grid = document.getElementById("certs-grid");
-    if (!grid) return;
-    (window.PORTFOLIO_CERTIFICATES || []).forEach(function (c) {
-      var preview = c.image
-        ? h("div", { class: "cert-card__preview" }, [h("img", { src: c.image, alt: "Certificate: " + c.title, loading: "lazy" })])
-        : h("div", { class: "cert-card__preview" }, [h("div", {}, [P.icon("award"), h("span", { text: "Certificate preview to be added" })])]);
-
-      var meta = h("dl", { class: "meta" });
-      [["Issued by", c.issuer], ["Issued", c.date], ["Credential ID", c.credentialId]].forEach(function (r) {
-        if (r[1]) meta.appendChild(h("div", {}, [h("dt", { text: r[0] + ": " }), h("dd", { text: r[1] })]));
-      });
-
-      var kids = [preview, h("h3", { text: c.title })];
-      if (meta.children.length) kids.push(meta);
-      if (c.url) kids.push(P.ext(c.url, "project-link", "Verify credential", "external"));
-      grid.appendChild(h("article", { class: "cert-card", "data-reveal": true }, kids));
-    });
-  }
-
   /** Show the profile photo if the file exists; otherwise keep the initials placeholder. */
   function initPhotos() {
     document.querySelectorAll("img[data-photo]").forEach(function (img) {
@@ -79,7 +59,6 @@
     P.initTheme();
     P.initNavigation();
     renderSkills();
-    renderCertificates();
     P.initProjects();
     initPhotos();
     P.reveal(document);

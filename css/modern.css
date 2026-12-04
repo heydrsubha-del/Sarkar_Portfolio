@@ -64,7 +64,7 @@ h1, h2, h3, h4 { letter-spacing: -0.03em; }
 
 /* Section backgrounds */
 #about { background: radial-gradient(45% 40% at 100% 0%, color-mix(in srgb, var(--g1) 11%, transparent), transparent 70%), var(--bg); }
-#skills, #certifications { background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 28px 28px, var(--bg-alt); }
+#skills { background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 28px 28px, var(--bg-alt); }
 #projects { background: radial-gradient(42% 36% at 0% 100%, color-mix(in srgb, var(--g2) 11%, transparent), transparent 70%), var(--bg); }
 #contact { background: radial-gradient(55% 70% at 50% 110%, color-mix(in srgb, var(--g1) 22%, transparent), transparent 70%), url("../assets/images/bg/grain.svg"), var(--bg); }
 .detail-hero { background: radial-gradient(60% 90% at 50% -10%, color-mix(in srgb, var(--g1) 20%, transparent), transparent 70%), url("../assets/images/bg/grain.svg"), var(--bg-alt); }

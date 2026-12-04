@@ -68,7 +68,6 @@
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
-                <a href="#certifications">Certifications</a>
                 <a href="#contact">Contact</a>
             </nav>
             <div class="nav__actions">
@@ -88,11 +87,11 @@
             <span class="hero__orb hero__orb--1" aria-hidden="true"></span>
             <span class="hero__orb hero__orb--2" aria-hidden="true"></span>
             <div class="hero__content">
-                <!-- Uses the public avatar attached to the supplied GitHub account; replace with a local portrait when desired. -->
+                <!-- Replace by saving your photo as assets/images/profile/profile.jpg (square, 800px+). The initials show until then. -->
                 <div class="hero__photo">
                     <div class="photo-frame photo-frame--round">
                         <span class="photo-frame__ph" aria-hidden="true">SS</span>
-                        <img data-photo src="https://avatars.githubusercontent.com/u/242047461?v=4" alt="Subhajit Sarkar profile image" width="800" height="800" decoding="async">
+                        <img data-photo src="assets/images/profile/profile.jpg" alt="Portrait of Subhajit Sarkar" width="800" height="800" decoding="async">
                     </div>
                 </div>
                 <span class="hero__eyebrow">AI &amp; Software Developer</span>
@@ -136,7 +135,7 @@
                     <div class="about__aside" data-reveal>
                         <div class="photo-frame photo-frame--card">
                             <span class="photo-frame__ph" aria-hidden="true">SS</span>
-                            <img data-photo src="https://avatars.githubusercontent.com/u/242047461?v=4" alt="Subhajit Sarkar profile image" width="800" height="800" loading="lazy" decoding="async">
+                            <img data-photo src="assets/images/profile/profile.jpg" alt="Subhajit Sarkar" width="800" height="800" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="about__body">
@@ -185,6 +184,13 @@
                 </div>
                 <ul class="skills-legend" id="skills-legend" aria-label="Skill level legend"></ul>
                 <div class="skills-grid" id="skills-grid"></div>
+                <div class="cert-note" data-reveal>
+                    <div>
+                        <h3>Certifications</h3>
+                        <p>My course certificates (full-stack development, AI applications, Docker &amp; Kubernetes) are listed on my LinkedIn profile.</p>
+                    </div>
+                    <a class="btn btn--grad" href="https://www.linkedin.com/in/subhajit-sarkar-1a592b419/" target="_blank" rel="noopener noreferrer"><span data-icon="linkedin"></span><span>View certificates on LinkedIn</span></a>
+                </div>
             </div>
         </section>
 
@@ -198,18 +204,6 @@
                 <div class="projects" id="projects-list">
                     <noscript><p class="muted">Enable JavaScript to see the project list, or visit my <a href="https://github.com/heydrsubha-del" rel="noopener noreferrer">GitHub</a>.</p></noscript>
                 </div>
-            </div>
-        </section>
-
-        <!-- Certifications -->
-        <section class="section section--alt" id="certifications" aria-labelledby="certs-title">
-            <div class="container">
-                <div class="section__head" data-reveal>
-                    <span class="section__eyebrow">Learning</span>
-                    <h2 id="certs-title">Certifications</h2>
-                    <p class="section__lead">Courses listed on my LinkedIn profile. Certificate details and previews will be added.</p>
-                </div>
-                <div class="certs-grid" id="certs-grid"></div>
             </div>
         </section>
 
@@ -245,7 +239,6 @@
 
     <script src="data/projects.js"></script>
     <script src="data/skills.js"></script>
-    <script src="data/certificates.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>
