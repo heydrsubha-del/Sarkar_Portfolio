@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subhajit Sarkar | AI &amp; Software Developer</title>
+    <meta name="description" content="Portfolio of Subhajit Sarkar, an AI and software developer from Kolkata studying B.Tech Computer Science and B.Sc. Physiology. Projects in AI, cybersecurity and computational biology.">
+    <meta name="author" content="Subhajit Sarkar">
+    <meta name="theme-color" content="#667eea">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Subhajit Sarkar | AI &amp; Software Developer">
+    <meta property="og:description" content="AI and software developer exploring cybersecurity, forensic intelligence and computational biology.">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+    <!-- Applies saved theme/accent before first paint (no flash) -->
+    <script>
+    (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+            var t = localStorage.getItem("portfolio-theme");
+            if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            d.setAttribute("data-theme", t);
+            var p = (localStorage.getItem("portfolio-accent") || "").split(",");
+            if (/^#[0-9a-f]{6}$/i.test(p[0]) && /^#[0-9a-f]{6}$/i.test(p[1])) { d.style.setProperty("--g1", p[0]); d.style.setProperty("--g2", p[1]); }
+        } catch (e) {}
+    })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Subhajit Sarkar",
+      "jobTitle": "AI & Software Developer",
+      "email": "subhajits845@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN" },
+      "sameAs": [
+        "https://www.linkedin.com/in/subhajit-sarkar-1a592b419/",
+        "https://github.com/heydrsubha-del"
+      ]
+    }
+    </script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <header class="nav" id="nav">
+        <div class="nav__inner">
+            <a class="logo" href="#top" aria-label="Subhajit Sarkar, home">Sarkar</a>
+            <nav id="primary-nav" class="nav__links" aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="nav__actions">
+                <a class="btn btn--sm btn--grad nav-li" href="https://www.linkedin.com/in/subhajit-sarkar-1a592b419/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+                    <span data-icon="linkedin"></span><span class="nav-li__text">LinkedIn</span>
+                </a>
+                <button class="icon-btn icon-btn--accent" type="button" data-accent-cycle aria-label="Change accent colour"><span data-icon="palette"></span></button>
+                <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><span data-icon="sun" data-icon-class="icon-sun"></span><span data-icon="moon" data-icon-class="icon-moon"></span></button>
+                <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span data-icon="menu"></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <span class="hero__orb hero__orb--1" aria-hidden="true"></span>
+            <span class="hero__orb hero__orb--2" aria-hidden="true"></span>
+            <div class="hero__content">
+                <!-- Replace by saving your photo as assets/images/profile/profile.jpg (square, 800px+). The initials show until then. -->
+                <div class="hero__photo">
+                    <div class="photo-frame photo-frame--round">
+                        <span class="photo-frame__ph" aria-hidden="true">SS</span>
+                        <img data-photo src="assets/images/profile/profile.jpg" alt="Portrait of Subhajit Sarkar" width="800" height="800" decoding="async">
+                    </div>
+                </div>
+                <span class="hero__eyebrow">AI &amp; Software Developer</span>
+                <h1 id="hero-title"><span class="hero__hi">Hi, I'm</span>Subhajit Sarkar</h1>
+                <!-- EDIT: tagline -->
+                <p class="hero__tagline">I build practical AI-powered software and security tools, and explore where computing meets the biological sciences.</p>
+                <ul class="hero__chips" aria-label="Areas of interest">
+                    <li>Artificial Intelligence</li>
+                    <li>Cybersecurity</li>
+                    <li>Computational Biology</li>
+                </ul>
+                <div class="hero__actions">
+                    <a href="#projects" class="cta-button">View My Work</a>
+                    <a href="https://www.linkedin.com/in/subhajit-sarkar-1a592b419/" class="btn btn--light" target="_blank" rel="noopener noreferrer">
+                        <span data-icon="linkedin"></span><span>Connect on LinkedIn</span>
+                    </a>
+                </div>
+                <div class="hero__social">
+                    <a class="icon-btn" href="https://github.com/heydrsubha-del" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><span data-icon="github"></span></a>
+                    <a class="icon-btn" href="https://www.linkedin.com/in/subhajit-sarkar-1a592b419/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><span data-icon="linkedin"></span></a>
+                    <a class="icon-btn" href="mailto:subhajits845@gmail.com" aria-label="Email Subhajit"><span data-icon="mail"></span></a>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span data-icon="chevron"></span></a>
+        </section>
+
+        <!-- About -->
+        <section class="section" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section__head" data-reveal>
+                    <span class="section__eyebrow">Who I am</span>
+                    <h2 id="about-title">About Me</h2>
+                </div>
+                <div class="about">
+                    <div class="about__aside" data-reveal>
+                        <div class="photo-frame photo-frame--card">
+                            <span class="photo-frame__ph" aria-hidden="true">SS</span>
+                            <img data-photo src="assets/images/profile/profile.jpg" alt="Subhajit Sarkar" width="800" height="800" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="about__body">
+                        <!-- EDIT: bio (drafted from verified profile facts) -->
+                        <h3 data-reveal>Building software at the edge of two fields</h3>
+                        <p data-reveal>I'm a Computer Science &amp; Engineering student in Kolkata, studying alongside a B.Sc. in Physiology (Honours). I build practical software and AI-powered applications, with a focus on cybersecurity and forensic intelligence.</p>
+                        <p data-reveal>Working across computing and the biological sciences shapes how I approach problems: systematically, and with an eye on real-world applications. I enjoy solving technical problems and I'm always learning new technologies.</p>
+
+                        <div class="edu-grid">
+                            <article class="info-card" data-reveal>
+                                <div class="info-card__icon" aria-hidden="true"><span data-icon="cap"></span></div>
+                                <h4>B.Tech, Computer Science &amp; Engineering</h4>
+                                <p>Regent Education and Research Foundation Group of Institutions</p>
+                                <p>Started June 2025</p>
+                                <span class="badge">Currently pursuing</span>
+                            </article>
+                            <article class="info-card" data-reveal>
+                                <div class="info-card__icon" aria-hidden="true"><span data-icon="flask"></span></div>
+                                <h4>B.Sc., Physiology Honours</h4>
+                                <p>City College, Kolkata</p>
+                                <p>Expected completion June 2027</p>
+                                <span class="badge">Currently pursuing</span>
+                            </article>
+                        </div>
+
+                        <ul class="tags" aria-label="Interests" data-reveal>
+                            <li class="tag">Artificial Intelligence</li>
+                            <li class="tag">Software Development</li>
+                            <li class="tag">Cybersecurity</li>
+                            <li class="tag">Computational Biology</li>
+                            <li class="tag">Biomedical Sciences</li>
+                            <li class="tag">Drone Photography</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="section__head" data-reveal>
+                    <span class="section__eyebrow">What I work with</span>
+                    <h2 id="skills-title">My Skills</h2>
+                    <p class="section__lead">Grouped by category and labelled by how I use each one. No percentages, just honest levels.</p>
+                </div>
+                <ul class="skills-legend" id="skills-legend" aria-label="Skill level legend"></ul>
+                <div class="skills-grid" id="skills-grid"></div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section__head" data-reveal>
+                    <span class="section__eyebrow">Selected work</span>
+                    <h2 id="projects-title">Featured Projects</h2>
+                </div>
+                <div class="projects" id="projects-list">
+                    <noscript><p class="muted">Enable JavaScript to see the project list, or visit my <a href="https://github.com/heydrsubha-del" rel="noopener noreferrer">GitHub</a>.</p></noscript>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section section--alt" id="certifications" aria-labelledby="certs-title">
+            <div class="container">
+                <div class="section__head" data-reveal>
+                    <span class="section__eyebrow">Learning</span>
+                    <h2 id="certs-title">Certifications</h2>
+                    <p class="section__lead">Courses listed on my LinkedIn profile. Certificate details and previews will be added.</p>
+                </div>
+                <div class="certs-grid" id="certs-grid"></div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="section__head" data-reveal>
+                    <span class="section__eyebrow">Get in touch</span>
+                    <h2 id="contact-title">Let's Connect</h2>
+                </div>
+                <div class="contact" data-reveal>
+                    <p>Interested in my work, or want to talk about AI, software or cybersecurity? I'd be glad to hear from you.</p>
+                    <div class="contact-buttons">
+                        <a href="https://www.linkedin.com/in/subhajit-sarkar-1a592b419/" class="contact-btn" target="_blank" rel="noopener noreferrer"><span data-icon="linkedin"></span><span>Connect on LinkedIn</span></a>
+                        <a href="https://github.com/heydrsubha-del" class="contact-btn contact-btn--ghost" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span><span>GitHub</span></a>
+                        <a href="mailto:subhajits845@gmail.com" class="contact-btn contact-btn--ghost"><span data-icon="mail"></span><span>Email Me</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; <span id="year">2026</span> Subhajit Sarkar. Kolkata, India.</p>
+            <div class="footer__social">
+                <a class="icon-btn" href="https://www.linkedin.com/in/subhajit-sarkar-1a592b419/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><span data-icon="linkedin"></span></a>
+                <a class="icon-btn" href="https://github.com/heydrsubha-del" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><span data-icon="github"></span></a>
+                <a class="icon-btn" href="mailto:subhajits845@gmail.com" aria-label="Email Subhajit"><span data-icon="mail"></span></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data/projects.js"></script>
+    <script src="data/skills.js"></script>
+    <script src="data/certificates.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

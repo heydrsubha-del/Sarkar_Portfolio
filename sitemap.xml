@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace YOUR-SITE-URL with your real site URL after deploying -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-SITE-URL/</loc></url>
+  <url><loc>https://YOUR-SITE-URL/project.html?id=algorithmistic</loc></url>
+  <url><loc>https://YOUR-SITE-URL/project.html?id=jarvis</loc></url>
+  <url><loc>https://YOUR-SITE-URL/project.html?id=dna-mutation-detector</loc></url>
+</urlset>
