@@ -3,6 +3,7 @@
   .project-card--flagship .project-image { min-height: 220px; }
   .about { grid-template-columns: 1fr; }
   .about__aside { max-width: 320px; margin: 0 auto; }
+  .about__aside .photo-frame--card { height: auto; min-height: 0; aspect-ratio: 1; }
 }
 
 @media (max-width: 900px) {

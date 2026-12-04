@@ -93,3 +93,8 @@ h1, h2, h3, h4 { letter-spacing: -0.03em; }
 .tag, .badge { border-radius: 6px; }
 .marquee li { font-size: 0.88rem; }
 .marquee li::before { background: var(--g1); }
+
+/* About: photo column matches the text column height (no empty gap under the photo) */
+.about { align-items: stretch; }
+.about__aside { display: block; }
+.about__aside .photo-frame--card { height: 100%; min-height: 320px; aspect-ratio: auto; }
