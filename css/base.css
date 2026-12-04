@@ -1,0 +1,65 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background-color var(--t), color var(--t);
+}
+
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--g1);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed; left: 16px; top: -60px; z-index: 2000;
+  background: var(--bg-alt); color: var(--text);
+  padding: 10px 18px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); text-decoration: none;
+  transition: top var(--t-fast);
+}
+.skip-link:focus { top: 12px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+
+.section { padding: var(--section-y) 0; background: var(--bg); }
+.section--alt { background: var(--bg-alt); }
+
+.section__head { text-align: center; margin-bottom: clamp(40px, 6vw, 64px); }
+.section__eyebrow {
+  display: inline-block; margin-bottom: 12px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+.section h2, .gradient-text {
+  font-family: var(--font-display);
+  background: var(--grad-text);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.section h2 { font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -0.02em; }
+.section__lead { max-width: 640px; margin: 16px auto 0; color: var(--text-muted); }
+
+h3 { font-family: var(--font-display); }
+.muted { color: var(--text-muted); }
