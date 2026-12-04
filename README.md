@@ -1,6 +1,6 @@
 # Subhajit Sarkar | Portfolio
 
-Static site (HTML5, CSS3, vanilla JS), an upgrade of the Code-Zero template. No build step, no dependencies. Only external request: Google Fonts (system-font fallbacks are built in).
+Static site (HTML5, CSS3, vanilla JS), an upgrade of the Code-Zero template, restyled with a Linear-inspired minimal design (css/modern.css). No build step, no dependencies. Only external request: Google Fonts (system-font fallbacks are built in).
 
 ## Structure
 ```

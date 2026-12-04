@@ -6,11 +6,11 @@
   var THEME_KEY = "portfolio-theme";
   var ACCENT_KEY = "portfolio-accent";
   var PAIRS = [
-    ["#667eea", "#764ba2"],
-    ["#f093fb", "#f5576c"],
-    ["#4facfe", "#00f2fe"],
-    ["#43e97b", "#38f9d7"],
-    ["#fa709a", "#fee140"]
+    ["#5e6ad2", "#7c5cdb"],
+    ["#2563eb", "#4f46e5"],
+    ["#0f766e", "#0e7490"],
+    ["#be185d", "#9333ea"],
+    ["#475569", "#64748b"]
   ];
 
   function currentIndex() {

@@ -1,0 +1,95 @@
+/* Design v2: modern, minimal, professional. Loaded after the base layers, before responsive.css. */
+body { -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+h1, h2, h3, h4 { letter-spacing: -0.03em; }
+
+/* Headings: solid ink fading slightly, no loud gradients */
+.section h2, .gradient-text {
+  background: var(--grad-text); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.section h2 { font-weight: 600; letter-spacing: -0.035em; }
+.section__eyebrow { display: inline-block; font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent-text); }
+.section__eyebrow::before, .section__eyebrow::after, .section__head::after { content: none; }
+
+/* Navigation */
+.logo { background: none; -webkit-text-fill-color: currentColor; color: var(--text); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em; }
+.logo::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 3px; border-radius: 50%; background: var(--grad); }
+.nav__links a { color: var(--text-muted); font-size: 0.93rem; opacity: 1; }
+.nav__links a:hover, .nav__links a.is-active { color: var(--text); }
+.nav.is-scrolled { box-shadow: none; }
+
+/* Buttons */
+.btn, .cta-button, .contact-btn { border-radius: 10px; padding: 12px 22px; font-size: 0.95rem; font-weight: 550; }
+.btn--sm { padding: 8px 14px; font-size: 0.88rem; }
+.btn--grad, .btn--light, .contact-btn { background: var(--grad); color: #fff; border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.btn--grad:hover, .btn--light:hover, .contact-btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 24px var(--glow); }
+.cta-button, .btn--ghost, .contact-btn--ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.cta-button:hover, .btn--ghost:hover, .contact-btn--ghost:hover { background: var(--surface-strong); color: var(--text); border-color: color-mix(in srgb, var(--g1) 55%, var(--border)); transform: translateY(-1px); box-shadow: none; }
+.icon-btn { border-radius: 10px; width: 40px; height: 40px; background: var(--surface); }
+.icon-btn:hover { transform: translateY(-1px); box-shadow: none; border-color: color-mix(in srgb, var(--g1) 55%, var(--border)); }
+.icon-btn--accent { background: var(--grad); border-color: transparent; }
+.project-link { border-radius: 8px; padding: 8px 16px; font-size: 0.9rem; }
+
+/* Hero: layered aurora + fine grid + film grain (all theme- and accent-aware) */
+.hero {
+  color: var(--text);
+  background:
+    radial-gradient(60% 55% at 50% -8%, color-mix(in srgb, var(--g1) 30%, transparent), transparent 70%),
+    radial-gradient(38% 40% at 88% 32%, color-mix(in srgb, var(--g2) 16%, transparent), transparent 70%),
+    radial-gradient(34% 36% at 8% 62%, color-mix(in srgb, var(--g1) 12%, transparent), transparent 70%),
+    url("../assets/images/bg/grain.svg"), var(--bg);
+}
+.hero::before {
+  inset: 0; width: auto; height: auto; top: 0; left: 0; animation: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 28%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 28%, #000 20%, transparent 75%);
+}
+.hero__orb { filter: blur(100px); }
+.hero__orb--1 { background: var(--g1); opacity: 0.16; }
+.hero__orb--2 { background: var(--g2); opacity: 0.12; }
+.hero__photo { background: var(--border); box-shadow: 0 24px 70px color-mix(in srgb, var(--g1) 28%, transparent); }
+.hero__photo::before { background: conic-gradient(from 0deg, var(--g1), transparent 35%, var(--g2) 65%, transparent 100%); }
+.hero__eyebrow { display: inline-flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); text-transform: none; letter-spacing: 0.01em; font-size: 0.85rem; font-weight: 500; }
+.hero__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #27a644; box-shadow: 0 0 0 3px color-mix(in srgb, #27a644 25%, transparent); }
+.hero h1 { font-weight: 600; letter-spacing: -0.045em; text-shadow: none; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero__hi { -webkit-text-fill-color: var(--text-subtle); font-weight: 500; letter-spacing: -0.01em; }
+.hero__tagline { color: var(--text-muted); text-shadow: none; }
+.slider { color: var(--text); font-weight: 600; }
+.hero__chips li { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); border-radius: 8px; font-size: 0.85rem; }
+.hero .icon-btn { width: 42px; height: 42px; background: var(--surface); border-color: var(--border); color: var(--text); }
+.hero .icon-btn:hover { background: var(--surface-strong); color: var(--text); }
+.scroll-cue { color: var(--text-muted); border-color: var(--border); background: var(--surface); }
+
+/* Section backgrounds */
+#about { background: radial-gradient(45% 40% at 100% 0%, color-mix(in srgb, var(--g1) 11%, transparent), transparent 70%), var(--bg); }
+#skills, #certifications { background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 28px 28px, var(--bg-alt); }
+#projects { background: radial-gradient(42% 36% at 0% 100%, color-mix(in srgb, var(--g2) 11%, transparent), transparent 70%), var(--bg); }
+#contact { background: radial-gradient(55% 70% at 50% 110%, color-mix(in srgb, var(--g1) 22%, transparent), transparent 70%), url("../assets/images/bg/grain.svg"), var(--bg); }
+.detail-hero { background: radial-gradient(60% 90% at 50% -10%, color-mix(in srgb, var(--g1) 20%, transparent), transparent 70%), url("../assets/images/bg/grain.svg"), var(--bg-alt); }
+.strip { background: var(--bg); }
+
+/* Cards */
+.skill-card, .cert-card, .info-card { border-radius: 12px; }
+.project-card { border-radius: 16px; }
+.skill-card:hover, .project-card:hover, .cert-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--g1) 55%, var(--border)); box-shadow: var(--shadow); }
+.info-card:hover { transform: translateY(-2px); box-shadow: none; border-color: color-mix(in srgb, var(--g1) 55%, var(--border)); }
+.info-card__icon, .skill-icon { background: color-mix(in srgb, var(--g1) 14%, transparent); color: var(--accent-text); border: 1px solid color-mix(in srgb, var(--g1) 28%, var(--border)); border-radius: 10px; }
+.project-image {
+  color: var(--accent-text); border-bottom: 1px solid var(--border);
+  background: radial-gradient(75% 95% at 50% 0%, color-mix(in srgb, var(--g1) 32%, transparent), transparent 72%), var(--surface-strong);
+}
+.project-image::before {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 25%, transparent 80%);
+}
+.project-image .badge { background: var(--surface); color: var(--accent-text); border-color: var(--border); }
+.project-card--flagship { border-color: color-mix(in srgb, var(--g1) 35%, var(--border)); }
+.project-logo { border-radius: 24px; box-shadow: 0 16px 50px color-mix(in srgb, var(--g1) 35%, transparent); }
+.chip { border-radius: 8px; }
+.tag, .badge { border-radius: 6px; }
+.marquee li { font-size: 0.88rem; }
+.marquee li::before { background: var(--g1); }
