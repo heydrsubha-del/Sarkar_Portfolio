@@ -37,8 +37,9 @@ h1, h2, h3, h4 { letter-spacing: -0.03em; }
     radial-gradient(60% 55% at 50% -8%, color-mix(in srgb, var(--g1) 30%, transparent), transparent 70%),
     radial-gradient(38% 40% at 88% 32%, color-mix(in srgb, var(--g2) 16%, transparent), transparent 70%),
     radial-gradient(34% 36% at 8% 62%, color-mix(in srgb, var(--g1) 12%, transparent), transparent 70%),
-    url("../assets/images/bg/grain.svg"), var(--bg);
+    url("../assets/images/bg/grain.svg");
 }
+.hero::after { background: none; }
 .hero::before {
   inset: 0; width: auto; height: auto; top: 0; left: 0; animation: none;
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -63,12 +64,12 @@ h1, h2, h3, h4 { letter-spacing: -0.03em; }
 .scroll-cue { color: var(--text-muted); border-color: var(--border); background: var(--surface); }
 
 /* Section backgrounds */
-#about { background: radial-gradient(45% 40% at 100% 0%, color-mix(in srgb, var(--g1) 11%, transparent), transparent 70%), var(--bg); }
-#skills { background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 28px 28px, var(--bg-alt); }
-#projects { background: radial-gradient(42% 36% at 0% 100%, color-mix(in srgb, var(--g2) 11%, transparent), transparent 70%), var(--bg); }
-#contact { background: radial-gradient(55% 70% at 50% 110%, color-mix(in srgb, var(--g1) 22%, transparent), transparent 70%), url("../assets/images/bg/grain.svg"), var(--bg); }
+#about { background: radial-gradient(45% 40% at 100% 0%, color-mix(in srgb, var(--g1) 11%, transparent), transparent 70%); }
+#skills { background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 28px 28px, color-mix(in srgb, var(--bg-alt) 72%, transparent); }
+#projects { background: radial-gradient(42% 36% at 0% 100%, color-mix(in srgb, var(--g2) 11%, transparent), transparent 70%); }
+#contact { background: radial-gradient(55% 70% at 50% 110%, color-mix(in srgb, var(--g1) 22%, transparent), transparent 70%), url("../assets/images/bg/grain.svg"); }
 .detail-hero { background: radial-gradient(60% 90% at 50% -10%, color-mix(in srgb, var(--g1) 20%, transparent), transparent 70%), url("../assets/images/bg/grain.svg"), var(--bg-alt); }
-.strip { background: var(--bg); }
+.strip { background: color-mix(in srgb, var(--bg) 70%, transparent); }
 
 /* Cards */
 .skill-card, .cert-card, .info-card { border-radius: 12px; }
@@ -98,3 +99,9 @@ h1, h2, h3, h4 { letter-spacing: -0.03em; }
 .about { align-items: stretch; }
 .about__aside { display: block; }
 .about__aside .photo-frame--card { height: 100%; min-height: 320px; aspect-ratio: auto; }
+
+/* Page-wide background art (neural network + DNA helix), fixed behind all sections */
+.section, .section--alt { background: transparent; }
+.section--alt { background: color-mix(in srgb, var(--bg-alt) 72%, transparent); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("../assets/images/bg/page-bg-dark.svg") center / cover no-repeat; }
+:root[data-theme="light"] body::before { background-image: url("../assets/images/bg/page-bg-light.svg"); }

@@ -35,9 +35,13 @@
   /** Show the profile photo if the file exists; otherwise keep the initials placeholder. */
   function initPhotos() {
     document.querySelectorAll("img[data-photo]").forEach(function (img) {
-      function hide() { img.remove(); }
-      img.addEventListener("error", hide);
-      if (img.complete && img.naturalWidth === 0) hide();
+      // Local file first (assets/images/profile/profile.jpg), then the GitHub avatar, else keep the initials.
+      function fail() {
+        if (!img.dataset.fallback) { img.dataset.fallback = "1"; img.src = P.GITHUB + ".png?size=800"; }
+        else img.remove();
+      }
+      img.addEventListener("error", fail);
+      if (img.complete && img.naturalWidth === 0) fail();
     });
   }
 
