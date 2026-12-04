@@ -8,16 +8,16 @@ index.html  project.html
 css/   tokens (colours/sizes) · base · layout · components · animations · responsive
 js/    utils · theme · navigation · animations · projects · main
 data/  projects.js · skills.js · certificates.js   <- edit content here
-assets/images/profile/profile.jpg                  <- your photo
+Profile image currently loads from the public GitHub avatar URL
 assets/images/projects/<id>/                       <- screenshots
 assets/certificates/                               <- certificate images
 ```
 Data files are plain `.js` (not `.json`) so the site also opens by double-clicking `index.html`.
 
 ## Update content
-- **Photo:** save as `assets/images/profile/profile.jpg` (square, 800px+). Initials show until it exists.
+- **Photo:** the current profile image uses the public avatar attached to the supplied GitHub account. To use a locally hosted portrait instead, save it as `assets/images/profile/profile.jpg` and update the two `data-photo` image paths in `index.html`.
 - **Bio / tagline:** edit the `EDIT` comments in `index.html`.
-- **Project screenshots:** drop files into `assets/images/projects/<id>/`, then add `{ src, alt }` to that project's `screenshots` array in `data/projects.js`. Add `repo`, `problem`, `solution`, etc. the same way; empty fields are hidden.
+- **Project visuals:** Algorithmistic uses its supplied project logo; JARVIS and DNA Mutation Detector use editable SVG concept artwork (not product screenshots). The project detail pages display this artwork until real UI screenshots are supplied. For real screenshots, drop files into `assets/images/projects/<id>/`, then add `{ src, alt }` to that project's `screenshots` array in `data/projects.js`.
 - **Certificates:** fill `issuer`, `date`, `credentialId`, `url`, `image` in `data/certificates.js`. `null` fields are hidden.
 - **Skill levels:** edit `data/skills.js` (levels are a draft; adjust to your own assessment).
 - **Colours:** change tokens in `css/tokens.css`.

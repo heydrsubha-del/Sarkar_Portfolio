@@ -56,14 +56,19 @@
       ? p.screenshots.map(function (s) {
           return h("figure", { class: "shot" }, [h("img", { src: s.src, alt: s.alt || p.name + " screenshot", loading: "lazy" })]);
         })
-      : [1, 2, 3].map(function () {
-          return h("div", { class: "shot shot--placeholder" }, [h("div", {}, [
-            P.icon("image"),
-            h("span", { text: "Screenshot placeholder" }),
-            h("br"),
-            h("small", { text: "Add real images to assets/images/projects/" + p.id + "/" })
-          ])]);
-        });
+      : p.image
+        ? [h("figure", { class: "shot shot--artwork" }, [
+            h("img", { src: p.image, alt: p.name + " project artwork", loading: "lazy" }),
+            h("figcaption", { class: "shot-caption", text: "Project artwork · UI screenshots can be added later" })
+          ])]
+        : [1, 2, 3].map(function () {
+            return h("div", { class: "shot shot--placeholder" }, [h("div", {}, [
+              P.icon("image"),
+              h("span", { text: "Screenshot placeholder" }),
+              h("br"),
+              h("small", { text: "Add real images to assets/images/projects/" + p.id + "/" })
+            ])]);
+          });
     return h("div", { class: "gallery" }, items);
   }
 
@@ -111,7 +116,7 @@
     if (p.features.length) blocks.push(block("Key features", h("ul", { class: "feature-list" }, p.features.map(function (f) { return h("li", { text: f }); }))));
     if (p.workflow.length) blocks.push(block("Voice interaction workflow", h("ol", { class: "steps" }, p.workflow.map(function (s) { return h("li", { text: s }); }))));
     if (p.objectives.length) blocks.push(block("Development objectives", h("ul", { class: "feature-list" }, p.objectives.map(function (s) { return h("li", { text: s }); }))));
-    blocks.push(block("Screenshots", gallery(p)));
+    blocks.push(block("Project visuals", gallery(p)));
     if (p.note) blocks.push(h("p", { class: "note", "data-reveal": true, text: p.note }));
 
     var others = DATA.filter(function (x) { return x.id !== p.id; });
