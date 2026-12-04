@@ -37,7 +37,15 @@
     (MOBILE.addEventListener ? MOBILE.addEventListener.bind(MOBILE, "change") : MOBILE.addListener.bind(MOBILE))(function () { if (!MOBILE.matches) setOpen(false); });
 
     // Scrolled state
-    function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 8); }
+    var bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    nav.appendChild(bar);
+    function onScroll() {
+      nav.classList.toggle("is-scrolled", window.scrollY > 8);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+    }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 

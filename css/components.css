@@ -171,3 +171,45 @@
 /* ---------- Icon buttons in nav: theme icon swap ---------- */
 [data-theme="dark"] .icon-sun, [data-theme="light"] .icon-moon { display: block; }
 [data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+
+/* ---------- Polish: freshness layer ---------- */
+::selection { background: var(--g1); color: #fff; }
+html { scrollbar-color: var(--g1) var(--bg); }
+
+/* Cursor spotlight on cards (position set by main.js) */
+.skill-card, .project-card, .cert-card, .info-card { position: relative; }
+.skill-card::before, .project-card::before, .cert-card::before, .info-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--g1) 20%, transparent), transparent 65%);
+  transition: opacity var(--t);
+}
+.skill-card:hover::before, .project-card:hover::before, .cert-card:hover::before, .info-card:hover::before { opacity: 1; }
+.info-card:hover { border-color: var(--g1); transform: translateY(-4px); box-shadow: 0 14px 30px var(--glow); }
+
+/* Chips and tags */
+.chip, .tag { transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), background-color var(--t-fast); }
+.chip:hover, .tag:hover { transform: translateY(-2px); border-color: var(--g1); }
+
+/* Project image light sweep */
+.project-image::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%); transition: transform 0.9s var(--ease);
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+}
+.project-card:hover .project-image::after { transform: translateX(120%); }
+.project-card:hover .project-image svg { transform: scale(1.08) rotate(-3deg); }
+.project-image svg { transition: transform var(--t) var(--ease); }
+
+/* Hero photo ring */
+.hero__photo::before {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  background: conic-gradient(from 0deg, #fff, rgba(255, 255, 255, 0) 35%, #fff 65%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: spin 9s linear infinite;
+}
+
+/* Section header accents */
+.section__eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+.section__eyebrow::before, .section__eyebrow::after { content: ""; width: 24px; height: 2px; border-radius: 2px; background: var(--grad); }
+.section__head::after { content: ""; display: block; width: 56px; height: 4px; margin: 22px auto 0; border-radius: 4px; background: var(--grad); }
+.detail-hero .section__eyebrow::after { display: none; }

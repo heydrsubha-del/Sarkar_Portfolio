@@ -52,3 +52,6 @@ html.js [data-reveal]:not(.is-visible) { opacity: 0; }
   html.js [data-reveal]:not(.is-visible) { opacity: 1; }
   .scroll-cue { animation: none; }
 }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__photo::before { animation: none; } }

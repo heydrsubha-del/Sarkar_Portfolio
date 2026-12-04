@@ -61,7 +61,20 @@
     });
   }
 
+  /** Cursor-following glow on cards (CSS reads --mx / --my). */
+  function initSpotlight() {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    document.addEventListener("pointermove", function (e) {
+      var c = e.target.closest && e.target.closest(".skill-card, .project-card, .cert-card, .info-card");
+      if (!c) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", e.clientX - r.left + "px");
+      c.style.setProperty("--my", e.clientY - r.top + "px");
+    }, { passive: true });
+  }
+
   function init() {
+    initSpotlight();
     P.hydrateIcons(document);
     P.initTheme();
     P.initNavigation();
