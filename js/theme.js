@@ -45,8 +45,12 @@
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyTheme(next);
         P.store.set(THEME_KEY, next);
+        if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return applyTheme(next);
+        var box = btn.getBoundingClientRect();
+        root.style.setProperty("--tx", box.left + box.width / 2 + "px");
+        root.style.setProperty("--ty", box.top + box.height / 2 + "px");
+        document.startViewTransition(function () { applyTheme(next); });
       });
     });
 

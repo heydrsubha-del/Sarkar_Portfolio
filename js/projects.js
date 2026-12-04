@@ -14,12 +14,13 @@
   function card(p) {
     var flagship = !!p.flagship;
     var image = h("div", { class: "project-image", "aria-hidden": "true" }, [
-      P.icon(p.icon || "code"),
+      p.image ? h("img", { class: "project-logo", src: p.image, alt: "", width: "120", height: "120", loading: "lazy" }) : P.icon(p.icon || "code"),
       flagship ? h("span", { class: "badge", text: "Flagship project" }) : null
     ]);
     var actions = h("div", { class: "project-actions" }, [
       h("a", { class: "project-link", href: detailHref(p), "aria-label": "View details: " + p.name }, [h("span", { text: "View details" }), P.icon("arrow")])
     ]);
+    if (p.demo) actions.appendChild(P.ext(p.demo, "project-link", "Live app", "external"));
     if (p.repo) actions.appendChild(P.ext(p.repo, "project-link project-link--ghost", "GitHub", "github"));
 
     var body = [
@@ -86,7 +87,8 @@
     if (meta) meta.setAttribute("content", p.summary);
 
     var actions = h("div", { class: "project-actions" });
-    if (p.repo) actions.appendChild(P.ext(p.repo, "btn btn--grad", "View on GitHub", "github"));
+    if (p.demo) actions.appendChild(P.ext(p.demo, "btn btn--grad", "Launch live app", "external"));
+    if (p.repo) actions.appendChild(P.ext(p.repo, p.demo ? "btn btn--ghost" : "btn btn--grad", "View on GitHub", "github"));
     actions.appendChild(P.ext(P.LINKEDIN, "btn btn--ghost", "Connect on LinkedIn", "linkedin"));
 
     var hero = h("header", { class: "detail-hero" }, [h("div", { class: "container" }, [

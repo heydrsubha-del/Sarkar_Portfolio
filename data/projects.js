@@ -13,6 +13,8 @@ window.PORTFOLIO_PROJECTS = [
     summary: "An AI-powered email threat detection and forensic intelligence platform that analyses suspicious emails and produces evidence-based investigation reports.",
     tags: ["Python", "Streamlit", "Supabase", "Ollama", "Qwen", "PostgreSQL"],
     repo: "https://github.com/heydrsubha-del/SMART-INDIA-HACKATHON-PROJECT-26106",
+    demo: "https://sarkar000algorithmistic.streamlit.app/",
+    image: "assets/images/projects/algorithmistic/logo.png",
     overview: "Algorithmistic is my major project: an AI-powered email threat detection and forensic intelligence platform. It brings email threat detection, attachment forensics and AI-assisted investigation together in one Streamlit application.",
     problem: "Email-borne attacks such as phishing and Business Email Compromise are difficult to investigate by hand. The evidence is scattered across message headers, links, QR codes, HTML content and attachments, and connecting it into a clear, defensible picture takes time and expertise.",
     solution: "Algorithmistic inspects emails for multiple threat types, links related evidence together, and uses a locally run language model (Ollama with Qwen) to help generate evidence-based forensic reports, with Supabase / PostgreSQL providing data storage.",

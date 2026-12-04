@@ -213,3 +213,24 @@ html { scrollbar-color: var(--g1) var(--bg); }
 .section__eyebrow::before, .section__eyebrow::after { content: ""; width: 24px; height: 2px; border-radius: 2px; background: var(--grad); }
 .section__head::after { content: ""; display: block; width: 56px; height: 4px; margin: 22px auto 0; border-radius: 4px; background: var(--grad); }
 .detail-hero .section__eyebrow::after { display: none; }
+
+/* ---------- Hero word slider ---------- */
+.slider { display: inline-block; vertical-align: bottom; height: 1.5em; overflow: hidden; text-align: left; font-weight: 700; }
+.slider-track { display: flex; flex-direction: column; animation: slide 9s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.slider-track span { display: block; height: 1.5em; white-space: nowrap; }
+
+/* ---------- Technology strip ---------- */
+.strip { background: var(--bg); border-block: 1px solid var(--border); overflow: hidden; }
+.marquee {
+  display: flex; width: max-content; animation: marquee 45s linear infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.strip:hover .marquee { animation-play-state: paused; }
+.marquee ul { display: flex; flex: none; }
+.marquee li { display: flex; align-items: center; gap: 14px; padding: 18px 24px; font-size: 0.92rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+.marquee li::before { content: ""; width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); background: var(--grad); }
+
+/* Project logo */
+.project-logo { position: relative; width: 120px; height: 120px; border-radius: 28px; object-fit: cover; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); transition: transform var(--t) var(--ease); }
+.project-card:hover .project-logo { transform: scale(1.06) rotate(-2deg); }
