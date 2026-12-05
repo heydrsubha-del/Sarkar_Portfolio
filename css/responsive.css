@@ -7,6 +7,7 @@
 }
 
 @media (max-width: 900px) {
+  .nav__inner { display: flex; }
   .nav__toggle { display: inline-flex; }
   .nav__links {
     position: fixed; top: var(--nav-h); left: 0; right: 0;
