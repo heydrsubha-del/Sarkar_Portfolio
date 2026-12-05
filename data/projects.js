@@ -98,7 +98,11 @@ window.PORTFOLIO_PROJECTS = [
     features: [],
     workflow: [],
     objectives: [],
-    screenshots: [],
+    screenshots: [
+      { src: "assets/images/projects/dna-mutation-detector/dna-1-analyze.jpg", alt: "DNA Mutation Detector interface for entering or uploading a DNA sequence, with sample sequences and an Analyze Sequence button" },
+      { src: "assets/images/projects/dna-mutation-detector/dna-2-findings.jpg", alt: "Mutation findings screen listing example differences between a reference and observed sequence, labelled as example data" },
+      { src: "assets/images/projects/dna-mutation-detector/dna-3-comparison.jpg", alt: "Sequence comparison screen aligning reference and observed bases at a highlighted position, labelled as an illustrative example" }
+    ],
     note: "Technical details, methods and results will be added once confirmed. No algorithms or scientific findings are claimed here."
   }
 ];

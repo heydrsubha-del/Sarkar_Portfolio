@@ -54,26 +54,35 @@
       });
     });
 
-    // Slow automatic colour drift every 5s (colours fade via CSS @property). Stops once the visitor picks a colour.
-    var AUTO_COUNT = 4; // skips the neutral slate accent
-    var autoIdx = currentIndex();
-    var timer = null;
+    // Accent: clicking jumps to the next colour instantly; otherwise it drifts slowly every 5s (CSS fades it).
+    var cur = currentIndex();
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!P.store.get(ACCENT_KEY) && !calm) {
+    var timer = null;
+
+    function setAccent(i, instant) {
+      cur = i;
+      P.store.set(ACCENT_KEY, PAIRS[i].join(","));
+      if (instant) {
+        root.classList.add("no-fade");
+        applyAccent(i);
+        setTimeout(function () { root.classList.remove("no-fade"); }, 80);
+      } else applyAccent(i);
+    }
+    function startAuto() {
+      if (calm) return;
+      clearInterval(timer);
       timer = setInterval(function () {
         if (document.hidden) return;
-        autoIdx = (autoIdx + 1) % AUTO_COUNT;
-        applyAccent(autoIdx);
+        var n = (cur + 1) % PAIRS.length;
+        setAccent(n === PAIRS.length - 1 ? 0 : n, false); // skip the neutral slate in auto mode
       }, 5000);
     }
+    startAuto();
 
     document.querySelectorAll("[data-accent-cycle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var base = timer ? autoIdx : currentIndex();
-        if (timer) { clearInterval(timer); timer = null; }
-        var i = (base + 1) % PAIRS.length;
-        P.store.set(ACCENT_KEY, PAIRS[i].join(","));
-        applyAccent(i);
+        setAccent((cur + 1) % PAIRS.length, true);
+        startAuto(); // restart the 5s clock so it never changes right after a click
       });
     });
   };
