@@ -5,8 +5,8 @@ Static site (HTML5, CSS3, vanilla JS), an upgrade of the Code-Zero template, res
 ## Structure
 ```
 index.html  project.html
-css/   tokens (colours/sizes) · base · layout · components · animations · responsive
-js/    utils · theme · navigation · animations · projects · main
+css/   tokens · base · layout · components · animations · modern (design v2) · responsive
+js/    utils · art (project SVGs) · theme · navigation · animations · projects · main
 data/  projects.js · skills.js                             <- edit content here
 assets/images/profile/profile.jpg                  <- your photo
 assets/images/projects/<id>/                       <- screenshots

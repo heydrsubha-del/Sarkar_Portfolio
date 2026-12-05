@@ -1,6 +1,5 @@
 @media (max-width: 1024px) {
   .project-card--flagship { grid-template-columns: 1fr; }
-  .project-card--flagship .project-image { min-height: 220px; }
   .about { grid-template-columns: 1fr; }
   .about__aside { max-width: 320px; margin: 0 auto; }
   .about__aside .photo-frame--card { height: auto; min-height: 0; aspect-ratio: 1; }
@@ -40,4 +39,18 @@
   .skill-card, .cert-card { padding: 24px; }
   .project-content { padding: 22px; }
   .scroll-cue { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .detail-layout { grid-template-columns: 1fr; }
+  .glance { position: static; }
+}
+@media (max-width: 900px) {
+  .arch { grid-template-columns: 1fr; gap: 26px; }
+  .arch-item:not(:last-child)::after { top: auto; right: auto; bottom: -19px; left: 50%; transform: translateX(-50%) rotate(135deg); }
+}
+@media (max-width: 640px) {
+  .detail-title { flex-direction: column; align-items: flex-start; }
+  .proj-nav { grid-template-columns: 1fr; }
+  .project-head { flex-direction: column; align-items: flex-start; }
 }

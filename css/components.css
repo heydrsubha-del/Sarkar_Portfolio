@@ -111,10 +111,6 @@
 
 /* ---------- Project cards ---------- */
 .project-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); }
-.project-image { position: relative; height: 220px; display: grid; place-items: center; background: var(--grad); color: #fff; overflow: hidden; }
-.project-image::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 1px, transparent 1px); background-size: 28px 28px; }
-.project-image svg { position: relative; width: 72px; height: 72px; stroke-width: 1.5; }
-.project-image .badge { position: absolute; top: 16px; left: 16px; background: rgba(0, 0, 0, 0.3); color: #fff; border-color: rgba(255, 255, 255, 0.4); }
 .project-content { display: flex; flex-direction: column; flex: 1; padding: 28px; }
 .project-content .cat { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 8px; }
 .project-content h3 { font-size: var(--fs-h3); color: var(--accent-text); margin-bottom: 12px; }
@@ -133,8 +129,6 @@
 .project-link--ghost:hover { background: var(--surface-strong); color: var(--text); border-color: var(--g1); }
 
 .project-card--flagship { display: grid; grid-template-columns: minmax(280px, 0.9fr) 1.4fr; border-color: color-mix(in srgb, var(--g1) 45%, var(--border)); }
-.project-card--flagship .project-image { height: auto; min-height: 320px; }
-.project-card--flagship .project-image svg { width: 104px; height: 104px; }
 .project-card--flagship .project-content { padding: clamp(28px, 4vw, 44px); }
 .project-card--flagship h3 { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.4rem); }
 .mini-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; margin-bottom: 24px; color: var(--text-muted); font-size: 0.95rem; }
@@ -181,15 +175,6 @@ html { scrollbar-color: var(--g1) var(--bg); }
 .chip, .tag { transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), background-color var(--t-fast); }
 .chip:hover, .tag:hover { transform: translateY(-2px); border-color: var(--g1); }
 
-/* Project image light sweep */
-.project-image::after {
-  content: ""; position: absolute; inset: 0; transform: translateX(-120%); transition: transform 0.9s var(--ease);
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
-}
-.project-card:hover .project-image::after { transform: translateX(120%); }
-.project-card:hover .project-image svg { transform: scale(1.08) rotate(-3deg); }
-.project-image svg { transition: transform var(--t) var(--ease); }
-
 /* Hero photo ring */
 .hero__photo::before {
   content: ""; position: absolute; inset: -9px; border-radius: 50%;
@@ -222,19 +207,9 @@ html { scrollbar-color: var(--g1) var(--bg); }
 .marquee li { display: flex; align-items: center; gap: 14px; padding: 18px 24px; font-size: 0.92rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
 .marquee li::before { content: ""; width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); background: var(--grad); }
 
-/* Project logo */
-.project-logo { position: relative; width: 120px; height: 120px; border-radius: 28px; object-fit: cover; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); transition: transform var(--t) var(--ease); }
-.project-card:hover .project-logo { transform: scale(1.06) rotate(-2deg); }
-
 /* Project status pill (shown only when a status is set in data/projects.js) */
 .status { margin: -2px 0 14px; }
 .status span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 600; color: var(--text); background: color-mix(in srgb, #f59e0b 14%, transparent); border: 1px solid color-mix(in srgb, #f59e0b 45%, var(--border)); }
 .status span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; animation: statusPulse 2s ease-in-out infinite; }
 @keyframes statusPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); } 50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); } }
 .detail-hero .status { margin: 0 0 18px; }
-
-/* Custom project artwork */
-.project-image .project-art { position: relative; width: min(82%, 280px); transition: transform var(--t) var(--ease); }
-.project-image .project-art svg { width: 100% !important; height: auto !important; stroke-width: initial; transform: none; }
-.project-card:hover .project-image .project-art { transform: scale(1.04); }
-.project-card:hover .project-image .project-art svg { transform: none; }
