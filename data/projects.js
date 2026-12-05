@@ -91,6 +91,7 @@ window.PORTFOLIO_PROJECTS = [
     summary: "A project that combines programming with biological concepts around DNA mutation detection.",
     tags: ["Computational Biology", "Software Development"],
     repo: "",
+    status: "In development",
     overview: "DNA Mutation Detector sits where my two fields meet: computer science and the biological sciences. It applies programming to a biological question, the detection of mutations in DNA.",
     problem: "",
     solution: "",
@@ -104,6 +105,6 @@ window.PORTFOLIO_PROJECTS = [
       { src: "assets/images/projects/dna-mutation-detector/dna-2-findings.jpg", alt: "Mutation findings screen listing example differences between a reference and observed sequence, labelled as example data" },
       { src: "assets/images/projects/dna-mutation-detector/dna-3-comparison.jpg", alt: "Sequence comparison screen aligning reference and observed bases at a highlighted position, labelled as an illustrative example" }
     ],
-    note: "Technical details, methods and results will be added once confirmed. No algorithms or scientific findings are claimed here."
+    note: "This project is currently in development. Technical details, methods and results will be added once confirmed; no algorithms or scientific findings are claimed here, and the screenshots show illustrative example data."
   }
 ];

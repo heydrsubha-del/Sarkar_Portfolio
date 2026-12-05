@@ -20,9 +20,14 @@
 
   function card(p) {
     var flagship = !!p.flagship;
-    var image = h("div", { class: "project-image", "aria-hidden": "true" }, [
-      p.image ? h("img", { class: "project-logo", src: p.image, alt: "", width: "120", height: "120", loading: "lazy" }) : artFor(p),
-      flagship ? h("span", { class: "badge", text: "Flagship project" }) : null
+    var mark = h("div", { class: "project-mark" + (p.image ? " project-mark--logo" : ""), "aria-hidden": "true" }, [
+      p.image ? h("img", { src: p.image, alt: "", width: "96", height: "96", loading: "lazy" }) : artFor(p)
+    ]);
+    var titles = h("div", { class: "project-titles" }, [
+      h("p", { class: "cat", text: p.category }),
+      h("h3", { text: p.name }),
+      flagship ? h("span", { class: "badge", text: "Flagship project" }) : null,
+      p.status ? h("p", { class: "status" }, [h("span", { text: p.status })]) : null
     ]);
     var actions = h("div", { class: "project-actions" }, [
       h("a", { class: "project-link", href: detailHref(p), "aria-label": "View details: " + p.name }, [h("span", { text: "View details" }), P.icon("arrow")])
@@ -30,20 +35,14 @@
     if (p.demo) actions.appendChild(P.ext(p.demo, "project-link", "Live app", "external"));
     if (p.repo) actions.appendChild(P.ext(p.repo, "project-link project-link--ghost", "GitHub", "github"));
 
-    var body = [
-      h("p", { class: "cat", text: p.category }),
-      h("h3", { text: p.name }),
-      p.status ? h("p", { class: "status" }, [h("span", { text: p.status })]) : null,
-      h("p", { text: p.summary }),
-      tags(p.tags)
-    ];
+    var body = [h("div", { class: "project-head" }, [mark, titles]), h("p", { class: "project-summary", text: p.summary }), tags(p.tags)];
     if (flagship && p.features.length) {
       body.push(h("ul", { class: "mini-features" }, p.features.slice(0, 6).map(function (f) { return h("li", { text: f }); })));
     }
     body.push(actions);
 
     return h("article", { class: "project-card" + (flagship ? " project-card--flagship" : ""), "data-reveal": true }, [
-      image, h("div", { class: "project-content" }, body)
+      h("div", { class: "project-content" }, body)
     ]);
   }
 

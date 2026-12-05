@@ -64,3 +64,24 @@ html.js [data-reveal]:not(.is-visible) { opacity: 0; }
 ::view-transition-new(root) { animation: themein 0.6s var(--ease); }
 @keyframes themein { from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0)); } to { clip-path: circle(150% at var(--tx, 100%) var(--ty, 0)); } }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+/* Project artwork animation (calm, loops; disabled by the reduced-motion rule) */
+.a-spin, .a-spin-rev, .a-bar, .a-glow, .a-dot { transform-box: fill-box; transform-origin: center; }
+.a-spin { animation: aSpin 14s linear infinite; }
+.a-spin-rev { animation: aSpin 22s linear infinite reverse; }
+.a-glow { animation: aGlow 4s ease-in-out infinite; }
+.a-bar { animation: aBar 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.11s); }
+.a-rung { animation: aRung 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.14s); }
+.a-strand { stroke-dasharray: 6 0; animation: aFlow 6s linear infinite; }
+.a-dot { animation: aDot 2.4s ease-in-out infinite; }
+.project-mark--logo::after { content: ""; position: absolute; inset: -1px; border-radius: 17px; border: 1px solid var(--g1); animation: aPing 3s ease-out infinite; pointer-events: none; }
+.project-mark--logo img { animation: aFloat 5s ease-in-out infinite; }
+@keyframes aSpin { to { transform: rotate(360deg); } }
+@keyframes aGlow { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes aBar { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1.15); } }
+@keyframes aRung { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes aFlow { to { stroke-dashoffset: 0; } }
+@keyframes aDot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes aPing { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .a-spin, .a-spin-rev, .a-bar, .a-glow, .a-rung, .a-strand, .a-dot, .project-mark--logo::after, .project-mark--logo img { animation: none; } }
