@@ -11,10 +11,17 @@
 
   function detailHref(p) { return "project.html?id=" + encodeURIComponent(p.id); }
 
+  function artFor(p) {
+    if (!(P.art && P.art[p.id])) return P.icon(p.icon || "code");
+    var wrap = h("div", { class: "project-art" });
+    wrap.innerHTML = P.art[p.id]; // trusted, static markup from js/art.js
+    return wrap;
+  }
+
   function card(p) {
     var flagship = !!p.flagship;
     var image = h("div", { class: "project-image", "aria-hidden": "true" }, [
-      p.image ? h("img", { class: "project-logo", src: p.image, alt: "", width: "120", height: "120", loading: "lazy" }) : P.icon(p.icon || "code"),
+      p.image ? h("img", { class: "project-logo", src: p.image, alt: "", width: "120", height: "120", loading: "lazy" }) : artFor(p),
       flagship ? h("span", { class: "badge", text: "Flagship project" }) : null
     ]);
     var actions = h("div", { class: "project-actions" }, [
@@ -26,6 +33,7 @@
     var body = [
       h("p", { class: "cat", text: p.category }),
       h("h3", { text: p.name }),
+      p.status ? h("p", { class: "status" }, [h("span", { text: p.status })]) : null,
       h("p", { text: p.summary }),
       tags(p.tags)
     ];
@@ -95,6 +103,7 @@
       h("a", { class: "back-link", href: "index.html#projects" }, [P.icon("back"), h("span", { text: "All projects" })]),
       h("p", { class: "section__eyebrow", text: p.category }),
       h("h1", { class: "gradient-text", text: p.name }),
+      p.status ? h("p", { class: "status" }, [h("span", { text: p.status })]) : null,
       h("p", { class: "lead", text: p.summary }),
       p.tags.length ? tags(p.tags) : null,
       h("div", { style: "margin-top:24px" }, [actions])

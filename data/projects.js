@@ -51,7 +51,8 @@ window.PORTFOLIO_PROJECTS = [
     icon: "mic",
     summary: "An Android-based AI voice assistant project built around Kotlin, Jetpack Compose, Gemini Flash and LiveKit.",
     tags: ["Kotlin", "Jetpack Compose", "Gemini Flash", "LiveKit", "FastAPI / Node.js"],
-    repo: "",
+    repo: "https://github.com/heydrsubha-del/JARVIS-AI-ASSISTANT",
+    status: "In development",
     overview: "Jarvis is an Android voice assistant project. It explores how a native Android interface, a real-time audio layer and a Gemini language model can be combined into a conversational assistant.",
     problem: "",
     solution: "",
@@ -79,7 +80,7 @@ window.PORTFOLIO_PROJECTS = [
       { src: "assets/images/projects/jarvis/jarvis-2-connected.jpg", alt: "Jarvis connected screen with a live voice waveform, a short conversation transcript, and mute and disconnect buttons" },
       { src: "assets/images/projects/jarvis/jarvis-3-confirm.jpg", alt: "Jarvis confirmation prompt asking to confirm or cancel an automation, with a connected status indicator" }
     ],
-    note: "This page describes the concept, stack and intended voice workflow. It does not claim completed functionality; details will be updated as the project progresses."
+    note: "Jarvis is currently in active development. This page describes the concept, stack and intended voice workflow and does not claim completed functionality; it will be updated as the project progresses."
   },
   {
     id: "dna-mutation-detector",

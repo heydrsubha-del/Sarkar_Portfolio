@@ -225,3 +225,16 @@ html { scrollbar-color: var(--g1) var(--bg); }
 /* Project logo */
 .project-logo { position: relative; width: 120px; height: 120px; border-radius: 28px; object-fit: cover; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); transition: transform var(--t) var(--ease); }
 .project-card:hover .project-logo { transform: scale(1.06) rotate(-2deg); }
+
+/* Project status pill (shown only when a status is set in data/projects.js) */
+.status { margin: -2px 0 14px; }
+.status span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 600; color: var(--text); background: color-mix(in srgb, #f59e0b 14%, transparent); border: 1px solid color-mix(in srgb, #f59e0b 45%, var(--border)); }
+.status span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; animation: statusPulse 2s ease-in-out infinite; }
+@keyframes statusPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); } 50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); } }
+.detail-hero .status { margin: 0 0 18px; }
+
+/* Custom project artwork */
+.project-image .project-art { position: relative; width: min(82%, 280px); transition: transform var(--t) var(--ease); }
+.project-image .project-art svg { width: 100% !important; height: auto !important; stroke-width: initial; transform: none; }
+.project-card:hover .project-image .project-art { transform: scale(1.04); }
+.project-card:hover .project-image .project-art svg { transform: none; }
