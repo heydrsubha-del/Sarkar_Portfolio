@@ -54,9 +54,24 @@
       });
     });
 
+    // Slow automatic colour drift every 5s (colours fade via CSS @property). Stops once the visitor picks a colour.
+    var AUTO_COUNT = 4; // skips the neutral slate accent
+    var autoIdx = currentIndex();
+    var timer = null;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!P.store.get(ACCENT_KEY) && !calm) {
+      timer = setInterval(function () {
+        if (document.hidden) return;
+        autoIdx = (autoIdx + 1) % AUTO_COUNT;
+        applyAccent(autoIdx);
+      }, 5000);
+    }
+
     document.querySelectorAll("[data-accent-cycle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var i = (currentIndex() + 1) % PAIRS.length;
+        var base = timer ? autoIdx : currentIndex();
+        if (timer) { clearInterval(timer); timer = null; }
+        var i = (base + 1) % PAIRS.length;
         P.store.set(ACCENT_KEY, PAIRS[i].join(","));
         applyAccent(i);
       });
