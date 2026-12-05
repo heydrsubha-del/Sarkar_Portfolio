@@ -74,7 +74,11 @@ window.PORTFOLIO_PROJECTS = [
       "Achieve low-latency voice interaction using LiveKit.",
       "Integrate Gemini Flash for conversational responses."
     ],
-    screenshots: [],
+    screenshots: [
+      { src: "assets/images/projects/jarvis/jarvis-1-connect.jpg", alt: "Jarvis home screen with a Connect to JARVIS button, mute and hang-up controls, and a wake word detection placeholder" },
+      { src: "assets/images/projects/jarvis/jarvis-2-connected.jpg", alt: "Jarvis connected screen with a live voice waveform, a short conversation transcript, and mute and disconnect buttons" },
+      { src: "assets/images/projects/jarvis/jarvis-3-confirm.jpg", alt: "Jarvis confirmation prompt asking to confirm or cancel an automation, with a connected status indicator" }
+    ],
     note: "This page describes the concept, stack and intended voice workflow. It does not claim completed functionality; details will be updated as the project progresses."
   },
   {
