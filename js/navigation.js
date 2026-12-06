@@ -33,7 +33,12 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    document.addEventListener("click", function (e) { if (isOpen() && !nav.contains(e.target)) setOpen(false); });
+    // Outside click closes the drawer. composedPath() is read at dispatch time, so it still works after the
+    // toggle swaps its own icon (the clicked <svg> is detached by then and nav.contains(target) would be false).
+    document.addEventListener("click", function (e) {
+      var path = e.composedPath ? e.composedPath() : [];
+      if (isOpen() && path.indexOf(nav) === -1) setOpen(false);
+    });
     (MOBILE.addEventListener ? MOBILE.addEventListener.bind(MOBILE, "change") : MOBILE.addListener.bind(MOBILE))(function () { if (!MOBILE.matches) setOpen(false); });
 
     // Scrolled state
